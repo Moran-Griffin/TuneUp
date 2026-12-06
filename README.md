@@ -146,6 +146,11 @@ your shell isn't using UTF-8. Run `export LANG=en_US.UTF-8` and try again. The
 `plugins/withPodDeploymentTarget.js` config plugin raises every pod to iOS 15.1,
 which newer Xcode versions require.
 
+`plugins/withSceneLifecycle.js` makes the app use iOS's scene lifecycle. Without
+it, any build made with Xcode 27 crashes the moment it opens on iOS 27. If you
+ever see an instant crash on launch after an Xcode or iOS update, check that this
+plugin is still listed in `app.json` and rerun `npx expo prebuild -p ios`.
+
 ### Installing on your iPhone with SideStore
 
 SideStore installs the `.ipa` on your phone and signs it with your free Apple
